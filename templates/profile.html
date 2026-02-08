@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - AI Learn{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>My Profile</h1>
+    <p style="color: var(--text-light);">Manage your account details and settings.</p>
+</div>
+
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem;">
+        <div style="
+            width: 100px; 
+            height: 100px; 
+            background: var(--primary-color); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+            font-size: 3rem;
+        ">
+            <i class="fas fa-user"></i>
+        </div>
+        <div>
+            <h2 style="margin-bottom: 0.5rem;">{{ user.username }}</h2>
+            <p style="color: var(--text-light); margin: 0;">{{ user.email }}</p>
+        </div>
+    </div>
+
+    <div style="display: grid; gap: 1.5rem;">
+        <div style="border-bottom: 1px solid #f3f4f6; padding-bottom: 1rem;">
+            <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.25rem;">Username</div>
+            <div style="font-weight: 500;">{{ user.username }}</div>
+        </div>
+        <div style="border-bottom: 1px solid #f3f4f6; padding-bottom: 1rem;">
+            <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.25rem;">Email</div>
+            <div style="font-weight: 500;">{{ user.email }}</div>
+        </div>
+        <div>
+            <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.25rem;">Account Status</div>
+            <div style="font-weight: 500; color: #047857;">Active</div>
+        </div>
+    </div>
+
+    <!-- Future Edit Profile Button -->
+    <div style="margin-top: 2rem; text-align: right;">
+        <button class="btn-primary" disabled style="opacity: 0.5; cursor: not-allowed;">Edit Profile (Coming
+            Soon)</button>
+    </div>
+</div>
+{% endblock %}

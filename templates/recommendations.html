@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Recommendations - AI Learn{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>Personalized Recommendations</h1>
+</div>
+
+<!-- Recommended Courses Section -->
+<div class="section-container" style="margin-bottom: 2rem;">
+    <h2 class="section-title">Recommended for you</h2>
+    <div class="recommendations-grid">
+        <div class="rec-card">
+            <div class="rec-header">
+                <div class="rec-icon" style="background: #e0e7ff; color: #4338ca;">
+                    <i class="fab fa-python"></i>
+                </div>
+                <div>
+                    <h4>Python Beginner Course</h4>
+                    <span style="font-size: 0.8rem; color: var(--text-light);">A lenguning Python basics</span>
+                </div>
+            </div>
+            <a href="{{ url_for('content', type='Course', title='Python Beginner') }}" class="btn-primary"
+                style="display: block; text-align: center; text-decoration: none;">Start</a>
+        </div>
+
+        <div class="rec-card">
+            <div class="rec-header">
+                <div class="rec-icon" style="background: #ecfdf5; color: #047857;">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div>
+                    <h4>SQL Practice Quiz</h4>
+                    <span style="font-size: 0.8rem; color: var(--text-light);">Test your SQL skills</span>
+                </div>
+            </div>
+            <a href="{{ url_for('quiz') }}" class="btn-primary"
+                style="display: block; text-align: center; text-decoration: none;">Start</a>
+        </div>
+
+        <div class="rec-card">
+            <div class="rec-header">
+                <div class="rec-icon" style="background: #fffbeb; color: #b45309;">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div>
+                    <h4>Data Structure Video</h4>
+                    <span style="font-size: 0.8rem; color: var(--text-light);">Learn data structures fundamentals</span>
+                </div>
+            </div>
+            <a href="{{ url_for('content', type='Video', title='Data Structures') }}" class="btn-primary"
+                style="display: block; text-align: center; text-decoration: none;">Start</a>
+        </div>
+    </div>
+</div>
+
+<!-- Performance Overview Section -->
+<div class="metrics-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+    <div class="card">
+        <div class="card-title">Score Trend</div>
+        <div style="height: 250px;">
+            <canvas id="scoreChart"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Topic Breakdown</div>
+        <div style="height: 250px; display: flex; align-items: center; justify-content: center;">
+            <canvas id="topicChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Score Trend Chart
+    const ctxScore = document.getElementById('scoreChart').getContext('2d');
+    new Chart(ctxScore, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Mar', 'Apr', 'May', 'Jun', 'Jun'],
+            datasets: [{
+                label: 'Performance',
+                data: [10, 25, 20, 28, 55, 45],
+                borderColor: '#3b82f6',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: { beginAtZero: true, max: 80 }
+            }
+        }
+    });
+
+    // Topic Breakdown Chart
+    const ctxTopic = document.getElementById('topicChart').getContext('2d');
+    new Chart(ctxTopic, {
+        type: 'doughnut',
+        data: {
+            labels: ['Python', 'Java', 'DBMS'],
+            datasets: [{
+                data: [40, 10, 30],
+                backgroundColor: [
+                    '#3b82f6',
+                    '#ef4444',
+                    '#1e3a8a'
+                ]
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+</script>
+{% endblock %}

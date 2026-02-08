@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AI Learn{% endblock %}
+
+{% block content %}
+<div class="header">
+  <div class="welcome-section">
+    <h1>Welcome, {{ name }}</h1>
+    <p style="color: var(--text-light); margin-top: 0.25rem;">Here's your learning overview for today.</p>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="card">
+    <div class="card-title">Overall Progress</div>
+    <div class="card-value">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        {% set avg_score = scores.values() | sum / scores | length if scores else 0 %}
+        <div
+          style="width: 50px; height: 50px; border-radius: 50%; border: 4px solid #e5e7eb; border-top-color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: bold;">
+          {{ avg_score | round | int }}%
+        </div>
+        <div>
+          <span style="font-size: 1.5rem; font-weight: 700;">{{ avg_score | round | int }}%</span>
+          <div style="font-size: 0.8rem; color: var(--text-light);">Average Score</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Weakest Area</div>
+    <div style="margin-top: 0.5rem; display: flex; align-items: start; gap: 0.75rem;">
+      <div style="background: #fee2e2; color: #ef4444; padding: 0.5rem; border-radius: 8px;">
+        <i class="fas fa-exclamation-triangle"></i>
+      </div>
+      <div>
+        <div class="card-value" style="font-size: 1.1rem;">{{ weak_topic }}</div>
+        <div style="font-size: 0.8rem; color: var(--text-light); margin-top: 2px;">Needs attention</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Top Recommendation</div>
+    <div style="margin-top: 0.5rem; display: flex; align-items: start; gap: 0.75rem;">
+      <div style="background: #e0e7ff; color: #4338ca; padding: 0.5rem; border-radius: 8px;">
+        <i class="fas fa-lightbulb"></i>
+      </div>
+      <div>
+        <div class="card-value" style="font-size: 1.1rem;">{{ recommendation }}</div>
+        <div style="font-size: 0.8rem; color: var(--text-light); margin-top: 2px;">Based on your scores</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Score Breakdown</div>
+    <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+      {% for topic, score in scores.items() %}
+      <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+        <span style="font-size: 0.9rem; color: var(--text-dark);">{{ topic }}</span>
+        <span style="font-size: 0.9rem; font-weight: 600; color: var(--primary-color);">{{ score }}%</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<h2 class="section-title">Recommended for you</h2>
+<div class="recommendations-grid">
+  <!-- Card 1 -->
+  <div class="rec-card">
+    <div class="rec-header">
+      <div class="rec-icon" style="background: #e0e7ff; color: #4f46e5;">
+        <i class="fab fa-python"></i>
+      </div>
+      <div>
+        <h4 style="font-weight: 600;">Python Beginner</h4>
+        <div style="font-size: 0.8rem; color: var(--text-light);">Course</div>
+      </div>
+    </div>
+    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">Master the basics of Python
+      programming.</p>
+    <a href="{{ url_for('content', type='Course', title='Python Beginner') }}" class="btn-primary"
+      style="display: block; text-align: center; text-decoration: none;">Start Learning</a>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="rec-card">
+    <div class="rec-header">
+      <div class="rec-icon" style="background: #ecfdf5; color: #10b981;">
+        <i class="fas fa-database"></i>
+      </div>
+      <div>
+        <h4 style="font-weight: 600;">SQL Practice Quiz</h4>
+        <div style="font-size: 0.8rem; color: var(--text-light);">Quiz</div>
+      </div>
+    </div>
+    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">Test your knowledge in SQL queries.</p>
+    <a href="{{ url_for('quiz') }}" class="btn-primary"
+      style="display: block; text-align: center; text-decoration: none;">Start Quiz</a>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="rec-card">
+    <div class="rec-header">
+      <div class="rec-icon" style="background: #fffbeb; color: #d97706;">
+        <i class="fas fa-video"></i>
+      </div>
+      <div>
+        <h4 style="font-weight: 600;">Data Structures</h4>
+        <div style="font-size: 0.8rem; color: var(--text-light);">Video</div>
+      </div>
+    </div>
+    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">Learn fundamentals of DSA.</p>
+    <a href="{{ url_for('content', type='Video', title='Data Structures') }}" class="btn-primary"
+      style="display: block; text-align: center; text-decoration: none;">Watch Now</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Performance - AI Learn{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>Your Performance</h1>
+    <p style="color: var(--text-light);">Track your learning progress and quiz history.</p>
+</div>
+
+<div class="stats-grid" style="margin-bottom: 2rem;">
+    <!-- Reusing stats card style -->
+    <div class="card">
+        <div class="card-title">Total Quizzes</div>
+        <div class="card-value">{{ quiz_history | length }}</div>
+    </div>
+    <div class="card">
+        <div class="card-title">Average Score</div>
+        {% set avg_score = scores.values() | sum / scores | length if scores else 0 %}
+        <div class="card-value">{{ avg_score | round | int }}%</div>
+    </div>
+</div>
+
+<div class="card" style="grid-column: span 4;">
+    <div class="card-title" style="margin-bottom: 1rem;">Quiz History</div>
+
+    {% if quiz_history %}
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="text-align: left; border-bottom: 2px solid #f3f4f6;">
+                <th style="padding: 1rem; color: var(--text-light);">Topic</th>
+                <th style="padding: 1rem; color: var(--text-light);">Score</th>
+                <th style="padding: 1rem; color: var(--text-light);">Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for quiz in quiz_history | reverse %}
+            <tr style="border-bottom: 1px solid #f3f4f6;">
+                <td style="padding: 1rem; font-weight: 500;">{{ quiz.topic }}</td>
+                <td style="padding: 1rem;">
+                    <span
+                        style="padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600; background: {% if quiz.score >= 80 %}#d1fae5{% elif quiz.score >= 50 %}#fffbeb{% else %}#fee2e2{% endif %}; color: {% if quiz.score >= 80 %}#047857{% elif quiz.score >= 50 %}#b45309{% else %}#b91c1c{% endif %};">
+                        {{ quiz.score }}%
+                    </span>
+                </td>
+                <td style="padding: 1rem; color: var(--text-light);">{{ quiz.date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="text-align: center; color: var(--text-light); padding: 2rem;">No quizzes taken yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

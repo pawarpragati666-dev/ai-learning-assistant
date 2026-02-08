@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learn - Personalized Learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Specific styles for Landing Page to override/extend base styles */
+        body {
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            background: #fff;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-login {
+            padding: 0.5rem 1.5rem;
+            color: var(--primary-color);
+            background: transparent;
+            border: 1px solid transparent;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-register {
+            padding: 0.5rem 1.5rem;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-register:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 0;
+            gap: 4rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: #1f2937;
+        }
+
+        .hero-text p {
+            font-size: 1.125rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            /* Placeholder styling */
+        }
+
+        /* Feature Cards */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 1px solid #f3f4f6;
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 1rem;
+            background: var(--primary-color);
+            /* Fallback */
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Custom colors for feature icons */
+        .icon-blue {
+            background: #3b82f6;
+        }
+
+        .icon-cyan {
+            background: #06b6d4;
+        }
+
+        .icon-indigo {
+            background: #6366f1;
+        }
+
+        .icon-purple {
+            background: #8b5cf6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-brain"></i> AI Learn
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <!-- Register button to the left of Login -->
+                <a href="{{ url_for('register') }}" class="btn-register"
+                    style="text-decoration: none; background-color: white; color: var(--primary-color); border: 1px solid var(--primary-color);">Register</a>
+                <a href="{{ url_for('login') }}" class="btn-login" style="text-decoration: none;">Login</a>
+                <a href="{{ url_for('dashboard') }}" class="btn-register" style="text-decoration: none;">Get Started</a>
+            </div>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-text">
+                <h1>AI-Powered Personalized Learning</h1>
+                <p>Learn smarter with AI recommendations tailored specifically for your learning style and goals.</p>
+                <a href="{{ url_for('dashboard') }}" class="btn-register"
+                    style="padding: 1rem 2rem; font-size: 1.1rem; text-decoration: none;">Get Started</a>
+            </div>
+            <div class="hero-image">
+                <!-- Using a placeholder or FontAwesome icon if image not available, but user wants to be "wowed" 
+                 I'll generate an image prompt later if needed, for now I'll use a large icon or simple placeholder div
+            -->
+                <div
+                    style="width: 400px; height: 300px; background: #e0e7ff; border-radius: 20px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-laptop-code" style="font-size: 8rem; color: var(--primary-color);"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon icon-blue"><i class="fas fa-chart-line"></i></div>
+                <h3>Track Performance</h3>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-cyan"><i class="fas fa-robot"></i></div>
+                <h3>AI Recommendations</h3>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-indigo"><i class="fas fa-brain"></i></div>
+                <h3>Predict Weak Areas</h3>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-purple"><i class="fas fa-tachometer-alt"></i></div>
+                <h3>Smart Dashboard</h3>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
